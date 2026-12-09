@@ -128,13 +128,13 @@ def identify_parts(config, shells, triangles, frames):
 
     servos = [part for part in parts if part.get('servo')]
     hardware = {(i, s['name']): [] for i in range(len(frames)) for s in servos}
-    body = []
+    body, large = [], []
     for shell_index, shell in enumerate(shells):
         if shell_index in owners:
             continue
         shell_points = triangles[shell].reshape(-1, 3)
         if np.ptp(shell_points, axis=0).max() > config['small_shell_max_mm']:
-            body.append(shell_index)
+            large.append(shell_index)
             continue
         placed = False
         for leg_index, frame in enumerate(frames):
@@ -153,9 +153,47 @@ def identify_parts(config, shells, triangles, frames):
     for key, members in hardware.items():
         if len(members) != expected:
             raise ValueError(f'{key} has {len(members)} small shells, expected {expected}')
+
+    # Screws, nuts and pins: a large shell touching a leg's parts rides on the link of the
+    # part most of its surface sits against. Anything else is part of the body frame.
+    attach = config['fasteners']['attach_mm']
+    link_of = {part['name']: config['groups'][part['group']]['link'] for part in parts}
+    trees = []
+    for leg_index, frame in enumerate(frames):
+        points, labels = [], []
+        for part in parts:
+            local = to_frame(triangles[shells[assigned[(leg_index, part['name'])]]].reshape(-1, 3),
+                             frame['origin'], frame['rotation'])
+            points.append(local)
+            labels += [part['name']] * len(local)
+        trees.append((cKDTree(np.vstack(points)), np.array(labels)))
+    fasteners = {(i, link): [] for i in range(len(frames)) for link in LEG_LINKS}
+    body_fasteners = []
+    for shell_index in large:
+        shell_points = triangles[shells[shell_index]].reshape(-1, 3)
+        if np.ptp(shell_points, axis=0).max() > config['fasteners']['max_length_mm']:
+            body.append(shell_index)
+            continue
+        best = None
+        for leg_index, frame in enumerate(frames):
+            tree, labels = trees[leg_index]
+            distance, nearest = tree.query(to_frame(shell_points, frame['origin'], frame['rotation']),
+                                           distance_upper_bound=attach)
+            touching = labels[nearest[np.isfinite(distance)]]
+            if len(touching) and (best is None or len(touching) > len(best[1])):
+                best = (leg_index, touching)
+        if best is None:
+            body_fasteners.append(shell_index)
+            continue
+        names, counts = np.unique(best[1], return_counts=True)
+        fasteners[(best[0], link_of[names[counts.argmax()]])].append(shell_index)
+    for link in LEG_LINKS:
+        counts = {len(fasteners[(i, link)]) for i in range(len(frames))}
+        if len(counts) != 1:
+            raise ValueError(f'Legs carry different numbers of fasteners on {link}: {sorted(counts)}')
     if len(body) != config['body_shell_count']:
         raise ValueError(f"Found {len(body)} body shells, expected {config['body_shell_count']}")
-    return assigned, hardware, body
+    return assigned, hardware, body, fasteners, body_fasteners
 
 
 def mass_properties(triangles, mass=None, density=None):
@@ -243,7 +281,7 @@ def build():
     frames = find_leg_frames(config, shells, triangles, centre)
     for frame in frames:
         frame['origin'] = frame['xy'] + np.array([0, 0, config['hip_height_mm']])
-    assigned, hardware, body_shells = identify_parts(config, shells, triangles, frames)
+    assigned, hardware, body_shells, fasteners, body_fasteners = identify_parts(config, shells, triangles, frames)
 
     # Joint axes come from the servo output splines of the first leg.
     def leg_points(leg_index, part):
@@ -287,15 +325,41 @@ def build():
             raise ValueError(f'Legs differ in {group} by {report_congruence[group]} mm')
         leg_meshes[group] = points[0].reshape(-1, 3, 3) / 1000
 
+    # Fasteners get one visual group per link they ride on, and steel mass.
+    fastener_density = config['fasteners']['density_kg_m3']
+    fastener_mass = 0.0
+    for link in LEG_LINKS:
+        group = f'fasteners_{link}'
+        has = bool(fasteners[(0, link)])
+        if has != (group in config['groups']):
+            raise ValueError(f"{group} in spyder.json does not match the fasteners found ({len(fasteners[(0, link)])})")
+        if not has:
+            continue
+        offset = link_origin[link]
+        points = [np.vstack([to_frame(triangles[shells[i]].reshape(-1, 3), frame['origin'], frame['rotation']) - offset
+                             for i in fasteners[(leg_index, link)]])
+                  for leg_index, frame in enumerate(frames)]
+        report_congruence[group] = round(max(congruence_error(points[0], other) for other in points[1:]), 4)
+        if report_congruence[group] > config['leg_congruence_tolerance_mm']:
+            raise ValueError(f'Legs differ in {group} by {report_congruence[group]} mm')
+        leg_meshes[group] = points[0].reshape(-1, 3, 3) / 1000
+        for i in fasteners[(0, link)]:
+            local = to_frame(triangles[shells[i]], frames[0]['origin'], frames[0]['rotation']) - offset
+            props = mass_properties(local / 1000, density=fastener_density)
+            fastener_mass += props[0]
+            leg_mass[link].append(props)
+
     MESHES.mkdir(parents=True, exist_ok=True)
     for group, mesh in leg_meshes.items():
         write_stl(MESHES / f'{group}.stl', mesh)
-    body_triangles = np.vstack([triangles[shells[i]] for i in body_shells])
+    body_triangles = np.vstack([triangles[shells[i]] for i in body_shells + body_fasteners])
     body_mesh = (body_triangles - centre) / 1000
     write_stl(MESHES / 'body.stl', body_mesh)
 
     robot = ET.Element('robot', name='spyder')
     body_mass = [mass_properties((triangles[shells[i]] - centre) / 1000, density=density) for i in body_shells]
+    body_mass += [mass_properties((triangles[shells[i]] - centre) / 1000, density=fastener_density)
+                  for i in body_fasteners]
     extra = config['mass']['electronics_kg']
     if extra > 0:
         body_mass.append((extra, np.array(config['mass']['electronics_centre_mm']) / 1000, np.eye(3) * extra * 1e-3))
@@ -310,7 +374,7 @@ def build():
 
     hulls = {}
     for link in LEG_LINKS:
-        hulls[link] = write_hull(link, np.vstack([leg_meshes[g] for g in groups if config['groups'][g]['link'] == link]))
+        hulls[link] = write_hull(link, np.vstack([leg_meshes[g] for g in leg_meshes if config['groups'][g]['link'] == link]))
     link_props = {link: combine_inertia(leg_mass[link]) for link in LEG_LINKS}
     origins = {'femur': hip_origin / 1000, 'tibia': knee_origin / 1000}
     servo = config['servo']
@@ -355,6 +419,9 @@ def build():
         'source_triangles': len(triangles),
         'source_shells': len(shells),
         'body_shells': len(body_shells),
+        'body_fasteners': len(body_fasteners),
+        'fasteners_per_leg': {link: len(fasteners[(0, link)]) for link in LEG_LINKS},
+        'fastener_mass_per_leg_kg': round(fastener_mass, 4),
         'leg_congruence_mm': report_congruence,
         'lengths_mm': {'yaw_to_hip': float(hip[0]), 'hip_to_knee': float(knee[0] - hip[0]),
                        'knee_above_hip': float(knee[2] - hip[2])},

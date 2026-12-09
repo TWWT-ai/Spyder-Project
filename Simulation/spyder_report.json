@@ -1,10 +1,18 @@
 {
   "units": "metres, kilograms",
   "source": "../Spyder parts/main.stl",
-  "source_sha256": "2b863252dfa89252ffb011c786133175e64515ac04568fdc11ea5226728a5ff8",
-  "source_triangles": 968308,
-  "source_shells": 570,
+  "source_sha256": "881ec1376ddcfa52aa75b4ace65250ac4f8d4e1941606d3982b5e97e6a67d592",
+  "source_triangles": 1064848,
+  "source_shells": 756,
   "body_shells": 6,
+  "body_fasteners": 12,
+  "fasteners_per_leg": {
+    "base": 8,
+    "coxa": 6,
+    "femur": 10,
+    "tibia": 5
+  },
+  "fastener_mass_per_leg_kg": 0.0373,
   "leg_congruence_mm": {
     "thigh_servo": 0.0001,
     "thigh_cradle": 0.0001,
@@ -14,25 +22,29 @@
     "leg_cradle": 0.0001,
     "leg_cover": 0.0001,
     "foot": 0.0001,
-    "foot_pad": 0.0001
+    "foot_pad": 0.0001,
+    "fasteners_base": 0.0001,
+    "fasteners_coxa": 0.0001,
+    "fasteners_femur": 0.0001,
+    "fasteners_tibia": 0.0001
   },
   "lengths_mm": {
-    "yaw_to_hip": 43.964503845505774,
-    "hip_to_knee": 75.96114773435808,
+    "yaw_to_hip": 44.553966297031266,
+    "hip_to_knee": 75.96115312915467,
     "knee_above_hip": 0.40943050384521484
   },
   "foot_tip_in_tibia_mm": [
-    -0.3199,
-    3.3621,
-    -161.1648
+    -0.014,
+    -1.1883,
+    -161.6525
   ],
   "mass_kg": {
-    "total": 1.6317,
-    "body": 0.1287,
-    "base": 0.0693,
-    "coxa": 0.0157,
-    "femur": 0.136,
-    "tibia": 0.0294
+    "total": 1.8519,
+    "body": 0.1366,
+    "base": 0.08,
+    "coxa": 0.0218,
+    "femur": 0.1497,
+    "tibia": 0.0344
   },
   "legs": [
     {
@@ -42,7 +54,7 @@
       "mount_in_body_mm": [
         66.9044,
         124.358,
-        29.7987
+        30.5696
       ]
     },
     {
@@ -52,7 +64,7 @@
       "mount_in_body_mm": [
         90.9967,
         -0.2096,
-        29.7987
+        30.5696
       ]
     },
     {
@@ -62,7 +74,7 @@
       "mount_in_body_mm": [
         66.448,
         -124.4944,
-        29.7987
+        30.5696
       ]
     },
     {
@@ -72,7 +84,7 @@
       "mount_in_body_mm": [
         -66.448,
         124.4944,
-        29.7987
+        30.5696
       ]
     },
     {
@@ -82,7 +94,7 @@
       "mount_in_body_mm": [
         -90.9967,
         0.2096,
-        29.7987
+        30.5696
       ]
     },
     {
@@ -92,7 +104,7 @@
       "mount_in_body_mm": [
         -66.9044,
         -124.358,
-        29.7987
+        30.5696
       ]
     }
   ]

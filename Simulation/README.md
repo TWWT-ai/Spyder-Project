@@ -66,7 +66,7 @@ while p.isConnected():
 
 ## How the model is made
 
-`main.stl` keeps each CAD body as a separate closed shell: 570 in total, including 18 servos and their screws and lettering. `build_spyder.py` finds each part by its bounding box in a leg frame, using the table in `spyder.json`, and assigns it to a link:
+`main.stl` keeps each CAD body as a separate closed shell: 756 in total, including 18 servos and their screws and lettering, and the M3 screws, nuts and pins added in Fusion (29 per leg, plus 12 on the body). `build_spyder.py` finds each part by its bounding box in a leg frame, using the table in `spyder.json`, and assigns it to a link:
 
 | Link | Parts | Moves with |
 |---|---|---|
@@ -95,19 +95,19 @@ A re-export with the same geometry rebuilds as it is. If a part moved or changed
 - Every `main.stl` triangle is used once, and the rebuilt robot at zero angles matches the STL to within 0.01 mm.
 - Forward kinematics matches PyBullet on every leg, and inverse kinematics round-trips to 1e-9 m over random poses.
 - Invalid angles and unreachable foot targets are rejected.
-- It stands with its weight shared across six feet (about 2.7 N each) without drifting.
+- It stands with its weight shared across six feet (about 3.0 N each) without drifting.
 - The tripod gait walks and turns in the commanded direction, stays upright, and neighbouring legs do not overlap.
 
 | Simulated run (6 s, including a 1.2 s start-up) | Result | Peak servo torque |
 |---|---|---|
-| Walk at 40 mm/s | 205 mm forward, tilt 0.2° | 0.65 N m |
-| Walk at 80 mm/s | 415 mm forward, tilt 0.3° | 0.79 N m |
-| Turn at 17 deg/s | 88° with almost no drift | 0.62 N m |
+| Walk at 40 mm/s | 209 mm forward, tilt 0.2° | 0.71 N m |
+| Walk at 80 mm/s | 419 mm forward, tilt 0.5° | 0.89 N m |
+| Turn at 17 deg/s | 87° with almost no drift | 0.63 N m |
 
 ## Limits of this model
 
-- **The cradles still overlap the coupling.** `main.stl` has the same interference described for the single leg: the bottom plates and ring sit inside `thigh_bottom` and `leg_bottom` by up to about 1.6 mm, already 1.2 mm in the home pose, and the joint limits above ignore it. The simulation moves through it, but the printed parts would not. The cradle reliefs have not been cut.
-- **Physics results are estimates, not a hardware test.** Mass is 1.63 kg, from 55 g per servo plus printed parts at an assumed 700 kg/m³. The **battery and controller are not in the CAD**, so real torque will be higher; set `electronics_kg` in `spyder.json` once they are known. Torque is capped at an assumed 0.9 N m and speed at 5.2 rad/s, nominal MG996R figures for a servo that is still unconfirmed, and `SERVO_STIFFNESS` in `simulate_spyder.py` is illustrative. The walking peaks are already close to that cap.
+- **Clearances were checked in Fusion, not here.** The current `main.stl` (Fusion main v20) has the MG996R horns seated on the outer faces of `joint_top` and `foot_top`, every hub on its servo axis, and pivot reliefs in `joint_bottom`, `leg_bottom` and `thigh_bottom`. The Fusion sweeps found no overlap with the hips free to about ±78° and the knee to about -48°…+90°, wider than the joint limits used here. The simulation itself does not test part-against-part collisions.
+- **Physics results are estimates, not a hardware test.** Mass is 1.85 kg, from 55 g per servo, printed parts at an assumed 700 kg/m³ and steel fasteners (37 g per leg). The **battery and controller are not in the CAD**, so real torque will be higher; set `electronics_kg` in `spyder.json` once they are known. Torque is capped at an assumed 0.9 N m and speed at 5.2 rad/s, nominal MG996R figures for a servo that is still unconfirmed, and `SERVO_STIFFNESS` in `simulate_spyder.py` is illustrative. The walking peaks are already close to that cap.
 - **Self-collision is only a warning.** Parts pass through each other in the simulation. The red message covers neighbouring legs, using convex hulls that are larger than the real parts; they first overlap with both neighbours turned about 40° towards each other, and never with one leg moving alone. Other overlaps, such as a leg against the body, are not reported.
 - Cables, screws beyond those in the CAD, servo backlash and horn centring are not modelled. The ±90° physical range of each servo depends on how its horn is fitted.
 
