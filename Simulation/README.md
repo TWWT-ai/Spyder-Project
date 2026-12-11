@@ -4,7 +4,7 @@
 
 ![Spyder with several joints moved](previews/spyder_joints.png)
 
-See it [walking](previews/spyder_walk.gif) or in its [exported home pose](previews/spyder_home.png).
+See it [walking](previews/spyder_walk.gif), [animated with the collision guard](previews/spyder_animate.gif) or in its [exported home pose](previews/spyder_home.png).
 
 ## Run it
 
@@ -23,6 +23,42 @@ python3 simulate_spyder.py
 
 Add `--direct --seconds 5` to any of them to run without a window, `--screenshot previews/my_pose.png` to save an image, and `--set fr_femur_pitch=-30` (repeatable) to start a joint at an angle in degrees. Every run first prints the joint list with limits. A red message in the window warns when neighbouring legs overlap.
 
+## Animate with the collision guard
+
+`animate_spyder.py` moves the joints like servos and stops any joint before its real parts would hit something. It also needs `python-fcl` (`pip install python-fcl`).
+
+| Command | What it does |
+|---|---|
+| `python3 animate_spyder.py` | Plays the built-in sequence on a loop: one leg through each joint, two neighbouring hips turned into each other, then a wave down the left side. |
+| `python3 animate_spyder.py --sliders` | A slider for every joint; the joints follow at servo speed and stop on contact. |
+| `python3 animate_spyder.py --sequence moves.json` | Plays your own moves (format below). |
+| `python3 animate_spyder.py --direct --gif previews/spyder_animate.gif` | Plays the sequence once without a window and saves a GIF. |
+| `python3 animate_spyder.py --sweep` | From home, turns each joint alone past its limits and prints where parts first touch. |
+
+![Two neighbouring hips stopped where their feet meet](previews/spyder_animate.gif)
+
+- **Motion.** The body is held in the air. Each joint speeds up at 40 rad/s², cruises at the servo speed in `spyder.urdf` (5.2 rad/s, about 0.2 s per 60°) and slows into its target. Several joints can move at once.
+- **Guard.** Before every 1/120 s step, the guard places all 756 shells of `main.stl` (screws included) at the next pose and checks them with FCL, an exact triangle-mesh collision library. Parts of different links count as colliding when they touch; parts of one link never do. A checked step takes about 4 ms.
+- **Stopping.** A joint whose next step would cause contact stops at the last clear angle, found to within 0.02°. The touching parts turn red and the console names them, for example `mr_coxa_yaw stopped at 37.4 deg (target 55.0 deg): fr_foot touches mr_foot`. Other joints keep moving, and a stopped joint moves again as soon as its target lets it back away.
+
+A sequence file is a JSON list of moves. Each move sets targets in degrees, waits until every joint has arrived or stopped, then holds for `hold` seconds. `"all"` sets every joint, and joints a move leaves out keep their last target:
+
+```json
+[{"set": {"fr_coxa_yaw": -55, "mr_coxa_yaw": 55}, "hold": 1.0},
+ {"set": {"all": 0}}]
+```
+
+`--sweep` on the current design (each joint alone, other joints at home):
+
+| Joint | First contact, one way | First contact, other way | Limit in `spyder.urdf` |
+|---|---|---|---|
+| `coxa_yaw`, corner legs | −76.7° (foot reaches the middle leg's coupling) or −79.9° (coupling reaches a base screw) | +80.3° (coupling reaches a base screw) or +76.7° (foot reaches the middle leg's cradle) | ±55° |
+| `coxa_yaw`, middle legs | −64.5° (foot reaches the rear leg's coupling) | +64.8° (foot reaches the front leg's coupling) | ±55° |
+| `femur_pitch` | −89.4° (coupling reaches `leg_cover`) | +90.2° (coupling reaches `leg_cover`) | ±88° |
+| `tibia_pitch` | none down to −180° | +51.2° (foot reaches `leg_top`) | −90° to +50° |
+
+These agree with the Fusion sweeps (hips about ±78°, knee stop about 54°), so every joint reaches its limits on its own. Moving several joints can still cause contact inside the limits: two neighbouring hips turned towards each other stop at about 38°, where the feet meet.
+
 ## Joints
 
 Each joint is named `<leg>_<joint>`, for example `ml_tibia_pitch`.
@@ -34,9 +70,9 @@ Each joint is named `<leg>_<joint>`, for example `ml_tibia_pitch`.
 
 | Joint | Motion | Axis | Range | Stops at the limit because |
 |---|---|---|---|---|
-| `coxa_yaw` | Swings the leg sideways; positive turns it anticlockwise from above | Leg Z | ±55° | A joint plate reaches the yaw servo at about 60° |
-| `femur_pitch` | Positive lowers the foot, negative raises it | Leg Y | ±80° | A leg cover reaches the coupling at about 85° |
-| `tibia_pitch` | Positive swings the foot in, negative out; −90° is about straight along the femur | Leg Y | −90° to +50° | The foot reaches a leg cover at about 55° (the −90° end is a chosen stop) |
+| `coxa_yaw` | Swings the leg sideways; positive turns it anticlockwise from above | Leg Z | ±55° | Chosen inside the clear range: parts first touch at about ±77° (±65° on the middle legs, against a neighbour) |
+| `femur_pitch` | Positive lowers the foot, negative raises it | Leg Y | ±88° | Chosen inside the clear range: the coupling first reaches `leg_cover` at about −89° and +90° |
+| `tibia_pitch` | Positive swings the foot in, negative out; −90° is about straight along the femur | Leg Y | −90° to +50° | The foot reaches `leg_top` at 51.2° (the −90° end is a chosen stop) |
 
 **All angles are zero in the pose exported in `main.stl`:** femurs level, tibias vertical. Axes run through the measured servo output splines. `spyder.json` assumes **+Y is the front** and +X the robot's right, because the STL does not say which end is the front; changing that only renames legs and the walking direction.
 
@@ -66,13 +102,13 @@ while p.isConnected():
 
 ## How the model is made
 
-`main.stl` keeps each CAD body as a separate closed shell: 756 in total, including 18 servos and their screws and lettering, and the M3 screws, nuts and pins added in Fusion (29 per leg, plus 12 on the body). `build_spyder.py` finds each part by its bounding box in a leg frame, using the table in `spyder.json`, and assigns it to a link:
+`main.stl` keeps each CAD body as a separate closed shell: 756 in total, including 18 servos and their screws and lettering, and the M3 screws, nuts and pins added in Fusion (31 per leg). Each fastener rides on the link of the part it touches. `build_spyder.py` finds each part by its bounding box in a leg frame, using the table in `spyder.json`, and assigns it to a link:
 
 | Link | Parts | Moves with |
 |---|---|---|
 | `body` | The six frame shells | Free base |
 | `<leg>_base` | Yaw servo, `thigh_bottom`, `thigh_top` | Fixed to the body |
-| `<leg>_coxa` | Coupling ring and its four plates | `coxa_yaw` |
+| `<leg>_coxa` | Coupling ring, its four plates and the two horn centre screws | `coxa_yaw` |
 | `<leg>_femur` | Hip and knee servos, `leg_bottom`, `leg_top` | `femur_pitch` |
 | `<leg>_tibia` | The four foot pieces | `tibia_pitch` |
 | `<leg>_foot_tip` | 6 mm contact sphere, no visible part | Fixed to the tibia |
@@ -98,17 +134,19 @@ A re-export with the same geometry rebuilds as it is. If a part moved or changed
 - It stands with its weight shared across six feet (about 3.0 N each) without drifting.
 - The tripod gait walks and turns in the commanded direction, stays upright, and neighbouring legs do not overlap.
 
+`tests/test_animate.py` checks the collision guard: its kinematics match PyBullet, the home pose is clear, each front-right joint reaches both limits alone, the knee touches just past its limit, two neighbouring hips stop where the feet meet, the servo motion keeps to its speed and acceleration, and the built-in sequence runs to the end. It is skipped when `python-fcl` is not installed.
+
 | Simulated run (6 s, including a 1.2 s start-up) | Result | Peak servo torque |
 |---|---|---|
-| Walk at 40 mm/s | 209 mm forward, tilt 0.2° | 0.71 N m |
-| Walk at 80 mm/s | 419 mm forward, tilt 0.5° | 0.89 N m |
+| Walk at 40 mm/s | 213 mm forward, tilt 0.2° | 0.71 N m |
+| Walk at 80 mm/s | 418 mm forward, tilt 0.4° | 0.79 N m |
 | Turn at 17 deg/s | 87° with almost no drift | 0.63 N m |
 
 ## Limits of this model
 
-- **Clearances were checked in Fusion, not here.** The current `main.stl` (Fusion main v20) has the MG996R horns seated on the outer faces of `joint_top` and `foot_top`, every hub on its servo axis, and pivot reliefs in `joint_bottom`, `leg_bottom` and `thigh_bottom`. The Fusion sweeps found no overlap with the hips free to about ±78° and the knee to about -48°…+90°, wider than the joint limits used here. The simulation itself does not test part-against-part collisions.
-- **Physics results are estimates, not a hardware test.** Mass is 1.85 kg, from 55 g per servo, printed parts at an assumed 700 kg/m³ and steel fasteners (37 g per leg). The **battery and controller are not in the CAD**, so real torque will be higher; set `electronics_kg` in `spyder.json` once they are known. Torque is capped at an assumed 0.9 N m and speed at 5.2 rad/s, nominal MG996R figures for a servo that is still unconfirmed, and `SERVO_STIFFNESS` in `simulate_spyder.py` is illustrative. The walking peaks are already close to that cap.
-- **Self-collision is only a warning.** Parts pass through each other in the simulation. The red message covers neighbouring legs, using convex hulls that are larger than the real parts; they first overlap with both neighbours turned about 40° towards each other, and never with one leg moving alone. Other overlaps, such as a leg against the body, are not reported.
+- **Only the animation stops on contact.** `animate_spyder.py` checks exact part meshes, with zero clearance allowed, so it does not add a margin for print tolerance or flex. It moves the joints kinematically, with no gravity or load. The sliders, walking and demo modes in `simulate_spyder.py` still let parts pass through each other.
+- **Physics results are estimates, not a hardware test.** Mass is 1.85 kg, from 55 g per servo, printed parts at an assumed 700 kg/m³ and steel fasteners (39 g per leg). The **battery and controller are not in the CAD**, so real torque will be higher; set `electronics_kg` in `spyder.json` once they are known. Torque is capped at an assumed 0.9 N m and speed at 5.2 rad/s, nominal MG996R figures for a servo that is still unconfirmed, and `SERVO_STIFFNESS` in `simulate_spyder.py` is illustrative. The walking peaks are already close to that cap.
+- **Self-collision in `simulate_spyder.py` is only a warning.** The red message covers neighbouring legs, using convex hulls that are larger than the real parts. Other overlaps, such as a leg against the body, are not reported there; use `animate_spyder.py --sweep` or a sequence to check a pose.
 - Cables, screws beyond those in the CAD, servo backlash and horn centring are not modelled. The ±90° physical range of each servo depends on how its horn is fitted.
 
 `simulate_main.py` is the earlier viewer that treats `main.stl` as one rigid body. It still works but has no joints.

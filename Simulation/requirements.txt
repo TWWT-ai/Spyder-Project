@@ -2,3 +2,4 @@ pybullet>=3.2.7
 numpy>=1.26
 scipy>=1.11
 pillow>=10
+python-fcl>=0.7  # only animate_spyder.py and tests/test_animate.py

@@ -7,7 +7,8 @@
     "Masses are estimates. Printed parts use printed_density_kg_m3 on CAD volume; battery and controller are not in main.stl, so electronics_kg is 0 until they are known.",
     "Servo values are nominal MG996R figures. The servo identity is not confirmed.",
     "Joint limits come from sweeping the real part meshes one joint at a time on the earlier design. The redesigned joints (Fusion main v20) were swept clear in Fusion over a wider range: hips to about +/-78 deg, knee about -48..+90 deg.",
-    "Screws, nuts and pins (M3, from the CAD) ride on the link of the part most of their surface touches, within fasteners.attach_mm, and weigh steel at fasteners.density_kg_m3."
+    "Screws, nuts and pins (M3, from the CAD) ride on the link of the part most of their surface touches, within fasteners.attach_mm, and weigh steel at fasteners.density_kg_m3.",
+    "main.stl is v1/main.stl rebuilt by 'Spyder parts/assemble_v2.py' with the v2 plates (plates_v2.py): joint plates 3 mm longer, ring 3 mm and leg-pitch servo 6 mm further out, horn pockets shaped to the MG996R horn with two M2 countersunk screws; the old M3 horn screws are gone."
   ],
   "body_color": [
     0.55,
@@ -48,8 +49,8 @@
       55
     ],
     "femur_pitch": [
-      -80,
-      80
+      -88,
+      88
     ],
     "tibia_pitch": [
       -90,
@@ -255,26 +256,26 @@
       "name": "joint_cross",
       "group": "coupling",
       "low_mm": [
-        19.4733,
-        -31.2929,
-        -31.2995
+        22.473,
+        -31.293,
+        -31.299
       ],
       "high_mm": [
-        25.0831,
-        31.2812,
-        31.2746
+        28.083,
+        31.281,
+        31.275
       ]
     },
     {
       "name": "yaw_top",
       "group": "coupling",
       "low_mm": [
-        -21.4597,
+        -21.46,
         -11.707,
         19.093
       ],
       "high_mm": [
-        30.2327,
+        33.246,
         11.693,
         28.453
       ]
@@ -283,26 +284,26 @@
       "name": "yaw_bottom",
       "group": "coupling",
       "low_mm": [
-        -11.7586,
+        -11.759,
         -11.635,
         -29.967
       ],
       "high_mm": [
-        30.0292,
+        33.029,
         11.621,
-        -20.6646
+        -20.665
       ]
     },
     {
       "name": "pitch_top",
       "group": "coupling",
       "low_mm": [
-        14.3212,
+        17.321,
         19.093,
         -11.707
       ],
       "high_mm": [
-        66.0136,
+        72.027,
         28.453,
         11.693
       ]
@@ -311,13 +312,13 @@
       "name": "pitch_bottom",
       "group": "coupling",
       "low_mm": [
-        14.5247,
+        17.525,
         -29.967,
         -11.635
       ],
       "high_mm": [
-        56.3125,
-        -20.6646,
+        62.313,
+        -20.665,
         11.621
       ]
     },
@@ -325,14 +326,14 @@
       "name": "hip_servo",
       "group": "leg_servos",
       "low_mm": [
-        28.054,
+        34.054,
         -19.227,
-        -10.0073
+        -10.007
       ],
       "high_mm": [
-        82.554,
+        88.554,
         26.973,
-        9.9927
+        9.993
       ],
       "servo": true
     },
@@ -340,14 +341,14 @@
       "name": "knee_servo",
       "group": "leg_servos",
       "low_mm": [
-        82.5151,
+        88.515,
         -19.227,
-        -9.5833
+        -9.583
       ],
       "high_mm": [
-        137.0151,
+        143.015,
         26.973,
-        10.4167
+        10.417
       ],
       "servo": true
     },
@@ -355,69 +356,69 @@
       "name": "leg_cradle",
       "group": "leg_cradle",
       "low_mm": [
-        26.2477,
+        32.248,
         -25.287,
-        -17.2938
+        -17.294
       ],
       "high_mm": [
-        138.8178,
+        144.818,
         6.713,
-        17.7062
+        17.706
       ]
     },
     {
       "name": "leg_cover",
       "group": "leg_cover",
       "low_mm": [
-        25.177,
+        31.177,
         7.299,
-        -17.4197
+        -17.42
       ],
       "high_mm": [
-        138.8727,
-        16.2992,
-        17.5682
+        144.873,
+        16.299,
+        17.568
       ]
     },
     {
       "name": "foot_ground",
       "group": "foot",
       "low_mm": [
-        114.7014,
-        -31.2471,
-        -160.6861
+        120.701,
+        -31.247,
+        -160.686
       ],
       "high_mm": [
-        123.8369,
-        28.8861,
-        -35.2973
+        129.837,
+        28.886,
+        -35.297
       ]
     },
     {
       "name": "foot_top",
       "group": "foot",
       "low_mm": [
-        105.5151,
+        111.515,
         22.886,
-        -107.5837
+        -107.584
       ],
       "high_mm": [
-        135.5071,
-        28.8884,
-        24.7163
+        141.52,
+        28.888,
+        24.699
       ]
     },
     {
       "name": "foot_bottom",
       "group": "foot",
       "low_mm": [
-        104.5938,
-        -31.2472,
-        -107.7168
+        110.594,
+        -31.247,
+        -107.717
       ],
       "high_mm": [
-        136.4361,
-        -25.2472,
+        142.436,
+        -25.247,
         14.806
       ]
     },
@@ -425,14 +426,14 @@
       "name": "foot_tip",
       "group": "foot_pad",
       "low_mm": [
-        111.1538,
-        -7.7758,
+        117.154,
+        -7.776,
         -161.243
       ],
       "high_mm": [
-        129.8483,
-        5.3992,
-        -149.2431
+        135.848,
+        5.399,
+        -149.243
       ]
     }
   ],

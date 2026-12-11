@@ -1,18 +1,18 @@
 {
   "units": "metres, kilograms",
   "source": "../Spyder parts/main.stl",
-  "source_sha256": "881ec1376ddcfa52aa75b4ace65250ac4f8d4e1941606d3982b5e97e6a67d592",
-  "source_triangles": 1064848,
-  "source_shells": 756,
+  "source_sha256": "1f2ef53816f95adbdc86e595ea0f7a00fc6a505ce07418d662b77c482fccb372",
+  "source_triangles": 1073848,
+  "source_shells": 732,
   "body_shells": 6,
-  "body_fasteners": 12,
+  "body_fasteners": 0,
   "fasteners_per_leg": {
     "base": 8,
     "coxa": 6,
     "femur": 10,
-    "tibia": 5
+    "tibia": 3
   },
-  "fastener_mass_per_leg_kg": 0.0373,
+  "fastener_mass_per_leg_kg": 0.036,
   "leg_congruence_mm": {
     "thigh_servo": 0.0001,
     "thigh_cradle": 0.0001,
@@ -29,8 +29,8 @@
     "fasteners_tibia": 0.0001
   },
   "lengths_mm": {
-    "yaw_to_hip": 44.553966297031266,
-    "hip_to_knee": 75.96115312915467,
+    "yaw_to_hip": 50.553972769254,
+    "hip_to_knee": 75.96115312915468,
     "knee_above_hip": 0.40943050384521484
   },
   "foot_tip_in_tibia_mm": [
@@ -39,12 +39,12 @@
     -161.6525
   ],
   "mass_kg": {
-    "total": 1.8519,
-    "body": 0.1366,
+    "total": 1.8468,
+    "body": 0.1287,
     "base": 0.08,
-    "coxa": 0.0218,
+    "coxa": 0.0232,
     "femur": 0.1497,
-    "tibia": 0.0344
+    "tibia": 0.0334
   },
   "legs": [
     {

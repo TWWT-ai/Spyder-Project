@@ -103,6 +103,49 @@ def find_leg_frames(config, shells, triangles, centre):
     return frames
 
 
+def surface_points(triangles, spacing):
+    """Points on a regular grid over each triangle, no more than about `spacing` apart."""
+    a, b, c = triangles[:, 0], triangles[:, 1], triangles[:, 2]
+    longest = np.max([np.linalg.norm(b - a, axis=1), np.linalg.norm(c - b, axis=1),
+                      np.linalg.norm(a - c, axis=1)], axis=0)
+    steps = np.clip(np.ceil(longest / spacing), 1, 200).astype(int)
+    points = []
+    for k in np.unique(steps):
+        i, j = np.meshgrid(np.arange(k + 1), np.arange(k + 1), indexing='ij')
+        keep = i + j <= k
+        u, v = i[keep] / k, j[keep] / k
+        chosen = steps == k
+        points.append((a[chosen, None] + u[None, :, None] * (b - a)[chosen, None]
+                       + v[None, :, None] * (c - a)[chosen, None]).reshape(-1, 3))
+    return np.vstack(points)
+
+
+def surface_contact(config, shells, triangles, frames, assigned, shell_points, spacing=0.25):
+    """(leg, part names touched) for a shell whose surface lies on a leg part, else None."""
+    attach = config['fasteners']['attach_mm']
+    best = None
+    for leg_index, frame in enumerate(frames):
+        local = to_frame(shell_points, frame['origin'], frame['rotation'])
+        low, high = local.min(0) - attach, local.max(0) + attach
+        touching, samples = [], None
+        for part in config['leg_parts']:
+            part_points = to_frame(triangles[shells[assigned[(leg_index, part['name'])]]].reshape(-1, 3),
+                                   frame['origin'], frame['rotation'])
+            if np.any(part_points.max(0) < low) or np.any(part_points.min(0) > high):
+                continue
+            part_triangles = part_points.reshape(-1, 3, 3)
+            near = np.all((part_triangles.max(1) >= low) & (part_triangles.min(1) <= high), axis=1)
+            if not near.any():
+                continue
+            if samples is None:
+                samples = surface_points(local.reshape(-1, 3, 3), spacing)
+            distance = cKDTree(surface_points(part_triangles[near], spacing)).query(samples)[0]
+            touching += [part['name']] * int(np.count_nonzero(distance < attach))
+        if touching and (best is None or len(touching) > len(best[1])):
+            best = (leg_index, np.array(touching))
+    return best
+
+
 def identify_parts(config, shells, triangles, frames):
     """Assign each shell to (leg, part), a servo's small hardware, or the body."""
     parts = config['leg_parts']
@@ -182,6 +225,10 @@ def identify_parts(config, shells, triangles, frames):
             touching = labels[nearest[np.isfinite(distance)]]
             if len(touching) and (best is None or len(touching) > len(best[1])):
                 best = (leg_index, touching)
+        if best is None:
+            # Vertices miss face-to-face contact, such as a horn screw head on a horn
+            # whose nearest corners are millimetres away, so compare the surfaces.
+            best = surface_contact(config, shells, triangles, frames, assigned, shell_points)
         if best is None:
             body_fasteners.append(shell_index)
             continue

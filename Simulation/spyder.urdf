@@ -10,9 +10,9 @@
       </material>
     </visual>
     <inertial>
-      <origin xyz="-2.26608158e-05 0.002443826104 0.03086989407" rpy="0 0 0" />
-      <mass value="0.13660378" />
-      <inertia ixx="0.00069388964" iyy="0.00029712893" izz="0.00086375952" ixy="-3.0110186e-06" ixz="-9.0961838e-08" iyz="9.5396104e-06" />
+      <origin xyz="-2.405190481e-05 0.002593883468 0.03007622688" rpy="0 0 0" />
+      <mass value="0.12870111" />
+      <inertia ixx="0.00058166602" iyy="0.00021581317" izz="0.00067584429" ixy="-4.7577428e-07" ixz="-8.8507416e-08" iyz="9.2746609e-06" />
     </inertial>
     <collision name="body_hull">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -71,9 +71,9 @@
       </material>
     </visual>
     <inertial>
-      <origin xyz="0.02227517641 -0.003382212308 -0.003382363519" rpy="0 0 0" />
-      <mass value="0.021782866" />
-      <inertia ixx="1.5453963e-05" iyy="1.2705134e-05" izz="1.2707388e-05" ixy="1.4081767e-06" ixz="-1.4069381e-06" iyz="2.4774411e-07" />
+      <origin xyz="0.02527688913 -0.002867811364 -0.002867949706" rpy="0 0 0" />
+      <mass value="0.023200091" />
+      <inertia ixx="1.6655306e-05" iyy="1.5101598e-05" izz="1.5103849e-05" ixy="1.4500242e-06" ixz="-1.4498573e-06" iyz="1.8948068e-07" />
     </inertial>
     <collision name="fr_coxa_hull">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -92,9 +92,9 @@
       </material>
     </visual>
     <inertial>
-      <origin xyz="0.03895275274 -0.001397683364 7.381881686e-05" rpy="0 0 0" />
-      <mass value="0.14970754" />
-      <inertia ixx="3.4624405e-05" iyy="0.00015034203" izz="0.00016676536" ixy="3.6342463e-06" ixz="2.8355087e-07" iyz="-1.3181265e-07" />
+      <origin xyz="0.03895275216 -0.001397683496 7.381880977e-05" rpy="0 0 0" />
+      <mass value="0.14970755" />
+      <inertia ixx="3.4624407e-05" iyy="0.00015034204" izz="0.00016676536" ixy="3.6342477e-06" ixz="2.835508e-07" iyz="-1.3181248e-07" />
     </inertial>
     <collision name="fr_femur_hull">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -113,9 +113,9 @@
       </material>
     </visual>
     <inertial>
-      <origin xyz="-1.367007634e-05 -0.00208025856 -0.05658456236" rpy="0 0 0" />
-      <mass value="0.034351938" />
-      <inertia ixx="9.7154188e-05" iyy="7.9958175e-05" izz="1.954996e-05" ixy="7.1458095e-10" ixz="-9.7913205e-10" iyz="1.7144235e-06" />
+      <origin xyz="-1.314777772e-05 -0.002788150787 -0.05819880692" rpy="0 0 0" />
+      <mass value="0.033398876" />
+      <inertia ixx="9.3009168e-05" iyy="7.642603e-05" izz="1.8952561e-05" ixy="2.3065795e-10" ixz="-1.5012691e-09" iyz="3.0899521e-06" />
     </inertial>
     <collision name="fr_tibia_hull">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -387,9 +387,9 @@
   <joint name="fr_femur_pitch" type="revolute">
     <parent link="fr_coxa" />
     <child link="fr_femur" />
-    <origin xyz="0.0445539663 0 0" rpy="0 0 0" />
+    <origin xyz="0.05055397277 0 0" rpy="0 0 0" />
     <axis xyz="0 1 0" />
-    <limit lower="-1.396263402" upper="1.396263402" effort="0.9" velocity="5.2" />
+    <limit lower="-1.535889742" upper="1.535889742" effort="0.9" velocity="5.2" />
     <dynamics damping="0.01" friction="0" />
   </joint>
   <joint name="fr_tibia_pitch" type="revolute">
@@ -448,9 +448,9 @@
       </material>
     </visual>
     <inertial>
-      <origin xyz="0.02227517641 -0.003382212308 -0.003382363519" rpy="0 0 0" />
-      <mass value="0.021782866" />
-      <inertia ixx="1.5453963e-05" iyy="1.2705134e-05" izz="1.2707388e-05" ixy="1.4081767e-06" ixz="-1.4069381e-06" iyz="2.4774411e-07" />
+      <origin xyz="0.02527688913 -0.002867811364 -0.002867949706" rpy="0 0 0" />
+      <mass value="0.023200091" />
+      <inertia ixx="1.6655306e-05" iyy="1.5101598e-05" izz="1.5103849e-05" ixy="1.4500242e-06" ixz="-1.4498573e-06" iyz="1.8948068e-07" />
     </inertial>
     <collision name="mr_coxa_hull">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -469,9 +469,9 @@
       </material>
     </visual>
     <inertial>
-      <origin xyz="0.03895275274 -0.001397683364 7.381881686e-05" rpy="0 0 0" />
-      <mass value="0.14970754" />
-      <inertia ixx="3.4624405e-05" iyy="0.00015034203" izz="0.00016676536" ixy="3.6342463e-06" ixz="2.8355087e-07" iyz="-1.3181265e-07" />
+      <origin xyz="0.03895275216 -0.001397683496 7.381880977e-05" rpy="0 0 0" />
+      <mass value="0.14970755" />
+      <inertia ixx="3.4624407e-05" iyy="0.00015034204" izz="0.00016676536" ixy="3.6342477e-06" ixz="2.835508e-07" iyz="-1.3181248e-07" />
     </inertial>
     <collision name="mr_femur_hull">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -490,9 +490,9 @@
       </material>
     </visual>
     <inertial>
-      <origin xyz="-1.367007634e-05 -0.00208025856 -0.05658456236" rpy="0 0 0" />
-      <mass value="0.034351938" />
-      <inertia ixx="9.7154188e-05" iyy="7.9958175e-05" izz="1.954996e-05" ixy="7.1458095e-10" ixz="-9.7913205e-10" iyz="1.7144235e-06" />
+      <origin xyz="-1.314777772e-05 -0.002788150787 -0.05819880692" rpy="0 0 0" />
+      <mass value="0.033398876" />
+      <inertia ixx="9.3009168e-05" iyy="7.642603e-05" izz="1.8952561e-05" ixy="2.3065795e-10" ixz="-1.5012691e-09" iyz="3.0899521e-06" />
     </inertial>
     <collision name="mr_tibia_hull">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -764,9 +764,9 @@
   <joint name="mr_femur_pitch" type="revolute">
     <parent link="mr_coxa" />
     <child link="mr_femur" />
-    <origin xyz="0.0445539663 0 0" rpy="0 0 0" />
+    <origin xyz="0.05055397277 0 0" rpy="0 0 0" />
     <axis xyz="0 1 0" />
-    <limit lower="-1.396263402" upper="1.396263402" effort="0.9" velocity="5.2" />
+    <limit lower="-1.535889742" upper="1.535889742" effort="0.9" velocity="5.2" />
     <dynamics damping="0.01" friction="0" />
   </joint>
   <joint name="mr_tibia_pitch" type="revolute">
@@ -825,9 +825,9 @@
       </material>
     </visual>
     <inertial>
-      <origin xyz="0.02227517641 -0.003382212308 -0.003382363519" rpy="0 0 0" />
-      <mass value="0.021782866" />
-      <inertia ixx="1.5453963e-05" iyy="1.2705134e-05" izz="1.2707388e-05" ixy="1.4081767e-06" ixz="-1.4069381e-06" iyz="2.4774411e-07" />
+      <origin xyz="0.02527688913 -0.002867811364 -0.002867949706" rpy="0 0 0" />
+      <mass value="0.023200091" />
+      <inertia ixx="1.6655306e-05" iyy="1.5101598e-05" izz="1.5103849e-05" ixy="1.4500242e-06" ixz="-1.4498573e-06" iyz="1.8948068e-07" />
     </inertial>
     <collision name="rr_coxa_hull">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -846,9 +846,9 @@
       </material>
     </visual>
     <inertial>
-      <origin xyz="0.03895275274 -0.001397683364 7.381881686e-05" rpy="0 0 0" />
-      <mass value="0.14970754" />
-      <inertia ixx="3.4624405e-05" iyy="0.00015034203" izz="0.00016676536" ixy="3.6342463e-06" ixz="2.8355087e-07" iyz="-1.3181265e-07" />
+      <origin xyz="0.03895275216 -0.001397683496 7.381880977e-05" rpy="0 0 0" />
+      <mass value="0.14970755" />
+      <inertia ixx="3.4624407e-05" iyy="0.00015034204" izz="0.00016676536" ixy="3.6342477e-06" ixz="2.835508e-07" iyz="-1.3181248e-07" />
     </inertial>
     <collision name="rr_femur_hull">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -867,9 +867,9 @@
       </material>
     </visual>
     <inertial>
-      <origin xyz="-1.367007634e-05 -0.00208025856 -0.05658456236" rpy="0 0 0" />
-      <mass value="0.034351938" />
-      <inertia ixx="9.7154188e-05" iyy="7.9958175e-05" izz="1.954996e-05" ixy="7.1458095e-10" ixz="-9.7913205e-10" iyz="1.7144235e-06" />
+      <origin xyz="-1.314777772e-05 -0.002788150787 -0.05819880692" rpy="0 0 0" />
+      <mass value="0.033398876" />
+      <inertia ixx="9.3009168e-05" iyy="7.642603e-05" izz="1.8952561e-05" ixy="2.3065795e-10" ixz="-1.5012691e-09" iyz="3.0899521e-06" />
     </inertial>
     <collision name="rr_tibia_hull">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -1141,9 +1141,9 @@
   <joint name="rr_femur_pitch" type="revolute">
     <parent link="rr_coxa" />
     <child link="rr_femur" />
-    <origin xyz="0.0445539663 0 0" rpy="0 0 0" />
+    <origin xyz="0.05055397277 0 0" rpy="0 0 0" />
     <axis xyz="0 1 0" />
-    <limit lower="-1.396263402" upper="1.396263402" effort="0.9" velocity="5.2" />
+    <limit lower="-1.535889742" upper="1.535889742" effort="0.9" velocity="5.2" />
     <dynamics damping="0.01" friction="0" />
   </joint>
   <joint name="rr_tibia_pitch" type="revolute">
@@ -1202,9 +1202,9 @@
       </material>
     </visual>
     <inertial>
-      <origin xyz="0.02227517641 -0.003382212308 -0.003382363519" rpy="0 0 0" />
-      <mass value="0.021782866" />
-      <inertia ixx="1.5453963e-05" iyy="1.2705134e-05" izz="1.2707388e-05" ixy="1.4081767e-06" ixz="-1.4069381e-06" iyz="2.4774411e-07" />
+      <origin xyz="0.02527688913 -0.002867811364 -0.002867949706" rpy="0 0 0" />
+      <mass value="0.023200091" />
+      <inertia ixx="1.6655306e-05" iyy="1.5101598e-05" izz="1.5103849e-05" ixy="1.4500242e-06" ixz="-1.4498573e-06" iyz="1.8948068e-07" />
     </inertial>
     <collision name="fl_coxa_hull">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -1223,9 +1223,9 @@
       </material>
     </visual>
     <inertial>
-      <origin xyz="0.03895275274 -0.001397683364 7.381881686e-05" rpy="0 0 0" />
-      <mass value="0.14970754" />
-      <inertia ixx="3.4624405e-05" iyy="0.00015034203" izz="0.00016676536" ixy="3.6342463e-06" ixz="2.8355087e-07" iyz="-1.3181265e-07" />
+      <origin xyz="0.03895275216 -0.001397683496 7.381880977e-05" rpy="0 0 0" />
+      <mass value="0.14970755" />
+      <inertia ixx="3.4624407e-05" iyy="0.00015034204" izz="0.00016676536" ixy="3.6342477e-06" ixz="2.835508e-07" iyz="-1.3181248e-07" />
     </inertial>
     <collision name="fl_femur_hull">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -1244,9 +1244,9 @@
       </material>
     </visual>
     <inertial>
-      <origin xyz="-1.367007634e-05 -0.00208025856 -0.05658456236" rpy="0 0 0" />
-      <mass value="0.034351938" />
-      <inertia ixx="9.7154188e-05" iyy="7.9958175e-05" izz="1.954996e-05" ixy="7.1458095e-10" ixz="-9.7913205e-10" iyz="1.7144235e-06" />
+      <origin xyz="-1.314777772e-05 -0.002788150787 -0.05819880692" rpy="0 0 0" />
+      <mass value="0.033398876" />
+      <inertia ixx="9.3009168e-05" iyy="7.642603e-05" izz="1.8952561e-05" ixy="2.3065795e-10" ixz="-1.5012691e-09" iyz="3.0899521e-06" />
     </inertial>
     <collision name="fl_tibia_hull">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -1518,9 +1518,9 @@
   <joint name="fl_femur_pitch" type="revolute">
     <parent link="fl_coxa" />
     <child link="fl_femur" />
-    <origin xyz="0.0445539663 0 0" rpy="0 0 0" />
+    <origin xyz="0.05055397277 0 0" rpy="0 0 0" />
     <axis xyz="0 1 0" />
-    <limit lower="-1.396263402" upper="1.396263402" effort="0.9" velocity="5.2" />
+    <limit lower="-1.535889742" upper="1.535889742" effort="0.9" velocity="5.2" />
     <dynamics damping="0.01" friction="0" />
   </joint>
   <joint name="fl_tibia_pitch" type="revolute">
@@ -1579,9 +1579,9 @@
       </material>
     </visual>
     <inertial>
-      <origin xyz="0.02227517641 -0.003382212308 -0.003382363519" rpy="0 0 0" />
-      <mass value="0.021782866" />
-      <inertia ixx="1.5453963e-05" iyy="1.2705134e-05" izz="1.2707388e-05" ixy="1.4081767e-06" ixz="-1.4069381e-06" iyz="2.4774411e-07" />
+      <origin xyz="0.02527688913 -0.002867811364 -0.002867949706" rpy="0 0 0" />
+      <mass value="0.023200091" />
+      <inertia ixx="1.6655306e-05" iyy="1.5101598e-05" izz="1.5103849e-05" ixy="1.4500242e-06" ixz="-1.4498573e-06" iyz="1.8948068e-07" />
     </inertial>
     <collision name="ml_coxa_hull">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -1600,9 +1600,9 @@
       </material>
     </visual>
     <inertial>
-      <origin xyz="0.03895275274 -0.001397683364 7.381881686e-05" rpy="0 0 0" />
-      <mass value="0.14970754" />
-      <inertia ixx="3.4624405e-05" iyy="0.00015034203" izz="0.00016676536" ixy="3.6342463e-06" ixz="2.8355087e-07" iyz="-1.3181265e-07" />
+      <origin xyz="0.03895275216 -0.001397683496 7.381880977e-05" rpy="0 0 0" />
+      <mass value="0.14970755" />
+      <inertia ixx="3.4624407e-05" iyy="0.00015034204" izz="0.00016676536" ixy="3.6342477e-06" ixz="2.835508e-07" iyz="-1.3181248e-07" />
     </inertial>
     <collision name="ml_femur_hull">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -1621,9 +1621,9 @@
       </material>
     </visual>
     <inertial>
-      <origin xyz="-1.367007634e-05 -0.00208025856 -0.05658456236" rpy="0 0 0" />
-      <mass value="0.034351938" />
-      <inertia ixx="9.7154188e-05" iyy="7.9958175e-05" izz="1.954996e-05" ixy="7.1458095e-10" ixz="-9.7913205e-10" iyz="1.7144235e-06" />
+      <origin xyz="-1.314777772e-05 -0.002788150787 -0.05819880692" rpy="0 0 0" />
+      <mass value="0.033398876" />
+      <inertia ixx="9.3009168e-05" iyy="7.642603e-05" izz="1.8952561e-05" ixy="2.3065795e-10" ixz="-1.5012691e-09" iyz="3.0899521e-06" />
     </inertial>
     <collision name="ml_tibia_hull">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -1895,9 +1895,9 @@
   <joint name="ml_femur_pitch" type="revolute">
     <parent link="ml_coxa" />
     <child link="ml_femur" />
-    <origin xyz="0.0445539663 0 0" rpy="0 0 0" />
+    <origin xyz="0.05055397277 0 0" rpy="0 0 0" />
     <axis xyz="0 1 0" />
-    <limit lower="-1.396263402" upper="1.396263402" effort="0.9" velocity="5.2" />
+    <limit lower="-1.535889742" upper="1.535889742" effort="0.9" velocity="5.2" />
     <dynamics damping="0.01" friction="0" />
   </joint>
   <joint name="ml_tibia_pitch" type="revolute">
@@ -1956,9 +1956,9 @@
       </material>
     </visual>
     <inertial>
-      <origin xyz="0.02227517641 -0.003382212308 -0.003382363519" rpy="0 0 0" />
-      <mass value="0.021782866" />
-      <inertia ixx="1.5453963e-05" iyy="1.2705134e-05" izz="1.2707388e-05" ixy="1.4081767e-06" ixz="-1.4069381e-06" iyz="2.4774411e-07" />
+      <origin xyz="0.02527688913 -0.002867811364 -0.002867949706" rpy="0 0 0" />
+      <mass value="0.023200091" />
+      <inertia ixx="1.6655306e-05" iyy="1.5101598e-05" izz="1.5103849e-05" ixy="1.4500242e-06" ixz="-1.4498573e-06" iyz="1.8948068e-07" />
     </inertial>
     <collision name="rl_coxa_hull">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -1977,9 +1977,9 @@
       </material>
     </visual>
     <inertial>
-      <origin xyz="0.03895275274 -0.001397683364 7.381881686e-05" rpy="0 0 0" />
-      <mass value="0.14970754" />
-      <inertia ixx="3.4624405e-05" iyy="0.00015034203" izz="0.00016676536" ixy="3.6342463e-06" ixz="2.8355087e-07" iyz="-1.3181265e-07" />
+      <origin xyz="0.03895275216 -0.001397683496 7.381880977e-05" rpy="0 0 0" />
+      <mass value="0.14970755" />
+      <inertia ixx="3.4624407e-05" iyy="0.00015034204" izz="0.00016676536" ixy="3.6342477e-06" ixz="2.835508e-07" iyz="-1.3181248e-07" />
     </inertial>
     <collision name="rl_femur_hull">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -1998,9 +1998,9 @@
       </material>
     </visual>
     <inertial>
-      <origin xyz="-1.367007634e-05 -0.00208025856 -0.05658456236" rpy="0 0 0" />
-      <mass value="0.034351938" />
-      <inertia ixx="9.7154188e-05" iyy="7.9958175e-05" izz="1.954996e-05" ixy="7.1458095e-10" ixz="-9.7913205e-10" iyz="1.7144235e-06" />
+      <origin xyz="-1.314777772e-05 -0.002788150787 -0.05819880692" rpy="0 0 0" />
+      <mass value="0.033398876" />
+      <inertia ixx="9.3009168e-05" iyy="7.642603e-05" izz="1.8952561e-05" ixy="2.3065795e-10" ixz="-1.5012691e-09" iyz="3.0899521e-06" />
     </inertial>
     <collision name="rl_tibia_hull">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -2272,9 +2272,9 @@
   <joint name="rl_femur_pitch" type="revolute">
     <parent link="rl_coxa" />
     <child link="rl_femur" />
-    <origin xyz="0.0445539663 0 0" rpy="0 0 0" />
+    <origin xyz="0.05055397277 0 0" rpy="0 0 0" />
     <axis xyz="0 1 0" />
-    <limit lower="-1.396263402" upper="1.396263402" effort="0.9" velocity="5.2" />
+    <limit lower="-1.535889742" upper="1.535889742" effort="0.9" velocity="5.2" />
     <dynamics damping="0.01" friction="0" />
   </joint>
   <joint name="rl_tibia_pitch" type="revolute">
